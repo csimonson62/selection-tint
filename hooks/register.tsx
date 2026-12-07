@@ -19,50 +19,54 @@ type Tint = {
 // text. This mod tints the surfaces behind the wash instead. The row keeps
 // the app's own wash, takes its hue from the page, and text stays neutral.
 //
-// Every set was checked with `checkColors` and has no line that stops the
-// desktop app from painting it. Greenish colors run less saturated in dark
-// mode, because green "success" text must stay readable on them. To add a
-// color, add it here and to `userConfig` in plugin.json (six-digit hex).
+// Built in OKLCH. Each hue matches a reference color for its name (cyan
+// #00bcd4, teal #14b8a6, mint #3eb489, lime #a3e635, yellow #facc15, pink
+// #ff69b4, lavender #b57edc, sky #87ceeb). Every color uses the same chroma
+// for each surface, so all eight read equally strong. Light surfaces sit as
+// light as the hue allows at that chroma. Dark yellow is turned toward gold,
+// because true yellow turns olive when dark. Every set was checked with
+// `checkColors` and has no line that stops the desktop app from painting it.
+// To add a color, add it here and to `userConfig` in plugin.json (six-digit hex).
 const TINTS: Record<string, Tint> = {
   cyan: {
-    light: ['#d4f1f5', '#e0f5f8', '#f0fafb'],
-    dark: ['#142b2e', '#183438', '#1c3d42', '#1f4449'],
-    darkText: ['#edf6f7', '#cedcde', '#b0c2c4'],
+    light: ['#a7f0fe', '#c6f5ff', '#e2faff'],
+    dark: ['#012c33', '#00353d', '#013d46', '#01444e'],
+    darkText: ['#eaf2f3', '#cad5d7', '#a9b7ba'],
   },
   teal: {
-    light: ['#d4f5ee', '#e0f8f3', '#f0fbf9'],
-    dark: ['#152824', '#19312c', '#1e3a34', '#21403a'],
-    darkText: ['#edf7f5', '#cededb', '#b0c4c0'],
+    light: ['#aff9ec', '#ccfcf3', '#e5fdf8'],
+    dark: ['#002e29', '#013630', '#013f38', '#00463f'],
+    darkText: ['#ebf2f0', '#cbd5d3', '#aab8b5'],
   },
   mint: {
-    light: ['#d4f5df', '#e0f8e8', '#f0fbf4'],
-    dark: ['#142e1d', '#183823', '#1c4229', '#1f492d'],
-    darkText: ['#edf7f1', '#ceded3', '#b0c4b7'],
+    light: ['#bdf8d7', '#d4fbe5', '#e9fdf1'],
+    dark: ['#002f1c', '#013822', '#014128', '#01482d'],
+    darkText: ['#ecf2ee', '#ccd5d0', '#acb8b1'],
   },
   lime: {
-    light: ['#eaf5d4', '#f0f8e0', '#f8fbf0'],
-    dark: ['#222815', '#293119', '#313a1e', '#364021'],
-    darkText: ['#f4f7ed', '#d9dece', '#bec4b0'],
+    light: ['#d8f2bd', '#e6f7d4', '#f1fbe8'],
+    dark: ['#1f2c01', '#253400', '#2c3c03', '#32430b'],
+    darkText: ['#eff1eb', '#d1d4cc', '#b2b6ab'],
   },
   yellow: {
-    light: ['#f5eed4', '#f8f3e0', '#fbf9f0'],
-    dark: ['#2e2714', '#383018', '#42381c', '#493e1f'],
-    darkText: ['#f7f5ed', '#dedace', '#c4bfb0'],
+    light: ['#f7e8af', '#faf1cb', '#fcf7e4'],
+    dark: ['#332400', '#3c2b01', '#453201', '#4d3801'],
+    darkText: ['#f3f0ea', '#d6d2ca', '#b9b4a9'],
   },
   pink: {
-    light: ['#f6d3e2', '#f9e0eb', '#fdf0f5'],
-    dark: ['#330f27', '#3c142e', '#451936', '#4b1d3b'],
-    darkText: ['#f7eef2', '#dfd0d8', '#c4b0ba'],
+    light: ['#ffc3dc', '#ffd6e6', '#fee9f1'],
+    dark: ['#3f152a', '#491b32', '#53223a', '#5a2840'],
+    darkText: ['#f5eef1', '#d9cfd3', '#bdb0b5'],
   },
   lavender: {
-    light: ['#e1d4f5', '#eae0f8', '#f5f0fb'],
-    dark: ['#1e0f33', '#24123e', '#2b1549', '#2f1751'],
-    darkText: ['#f1edf7', '#d5cede', '#b8b0c4'],
+    light: ['#dbc9fe', '#e6dbff', '#f2ecff'],
+    dark: ['#2c1d43', '#34244d', '#3c2a58', '#43315f'],
+    darkText: ['#f1eff5', '#d4d1d9', '#b5b2bd'],
   },
   sky: {
-    light: ['#d4e7f5', '#e0eef8', '#f0f7fb'],
-    dark: ['#0f2433', '#122c3e', '#153349', '#173951'],
-    darkText: ['#edf3f7', '#ced8de', '#b0bcc4'],
+    light: ['#a3dfff', '#c3eaff', '#e0f4ff'],
+    dark: ['#002b3c', '#003347', '#013b52', '#01425b'],
+    darkText: ['#ebf1f5', '#cbd4d9', '#abb6bd'],
   },
 }
 

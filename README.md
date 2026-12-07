@@ -21,7 +21,7 @@ The app paints the selected row as a translucent wash over the sidebar: 10% blac
 - Text is near-white with a slight cast of the color. Solid buttons stay near-white.
 - Borders and toggle switches keep the app's own strength.
 
-Greenish colors (`cyan`, `teal`, `mint`, `lime`, `yellow`) run less saturated in dark mode, so green "success" text stays readable on them.
+All eight colors carry the same color strength, so none looks grayer than the others. Each hue matches a reference color for its name. Dark `yellow` leans toward gold, because true yellow turns olive when it is dark.
 
 The terminal and editor extensions do not draw themes, so the mod has no effect there.
 
@@ -49,14 +49,14 @@ See all eight in light and dark mode: [Selection Tint Swatches](https://claude.a
 
 | Name | Light mode page | Dark mode page |
 | --- | --- | --- |
-| `cyan` (default) | `#d4f1f5` | `#142b2e` |
-| `teal` | `#d4f5ee` | `#152824` |
-| `mint` | `#d4f5df` | `#142e1d` |
-| `lime` | `#eaf5d4` | `#222815` |
-| `yellow` | `#f5eed4` | `#2e2714` |
-| `pink` | `#f6d3e2` | `#330f27` |
-| `lavender` | `#e1d4f5` | `#1e0f33` |
-| `sky` | `#d4e7f5` | `#0f2433` |
+| `cyan` (default) | `#a7f0fe` | `#012c33` |
+| `teal` | `#aff9ec` | `#002e29` |
+| `mint` | `#bdf8d7` | `#002f1c` |
+| `lime` | `#d8f2bd` | `#1f2c01` |
+| `yellow` | `#f7e8af` | `#332400` |
+| `pink` | `#ffc3dc` | `#3f152a` |
+| `lavender` | `#dbc9fe` | `#2c1d43` |
+| `sky` | `#a3dfff` | `#002b3c` |
 
 Each color passes the desktop app's own contrast check, so the app paints it.
 

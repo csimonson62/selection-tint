@@ -1,6 +1,6 @@
 {
   "name": "selection-tint",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "license": "MIT",
   "author": { "name": "csimonson62", "url": "https://github.com/csimonson62" },
   "description": "Tints the app in one of eight colors, in light and dark mode, so the selected sidebar row is no longer gray. Pick colors with /tint.",
