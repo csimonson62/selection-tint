@@ -5,6 +5,9 @@ import { makeColors } from './make-colors.js'
 type Hex = `#${string}`
 
 type Tint = {
+  // What the dark-mode shades are called: a deep jewel tone that pairs with
+  // the light color, because pastel names do not survive being made dark.
+  darkName: string
   // Light mode: page, card and panel colors, darkest first.
   light: readonly [Hex, Hex, Hex]
   // Dark mode: page, card, panel and menu colors, darkest first.
@@ -23,50 +26,66 @@ type Tint = {
 // #00bcd4, teal #14b8a6, mint #3eb489, lime #a3e635, yellow #facc15, pink
 // #ff69b4, lavender #b57edc, sky #87ceeb). Every color uses the same chroma
 // for each surface, so all eight read equally strong. Light surfaces sit as
-// light as the hue allows at that chroma. Dark yellow is turned toward gold,
-// because true yellow turns olive when dark. Every set was checked with
+// light as the hue allows at that chroma.
+//
+// Dark mode uses a jewel-tone partner instead (pink -> raspberry, yellow ->
+// amber, sky -> sapphire, and so on). Yellow, pink and the other pastels only
+// exist as light colors: made dark, yellow turns brown and pink turns plum.
+// The dark surfaces cannot get lighter (the app then refuses the theme: a
+// success-text contrast rule on surface-3), so each partner's hue is picked
+// to look right when dark, with chroma at 95% of what sRGB allows at that
+// lightness, capped at 0.15. Dark text carries a slight cast of the partner's
+// hue. Every set was checked with
 // `checkColors` and has no line that stops the desktop app from painting it.
 // To add a color, add it here and to `userConfig` in plugin.json (six-digit hex).
 const TINTS: Record<string, Tint> = {
   cyan: {
+    darkName: 'petrol',
     light: ['#a7f0fe', '#c6f5ff', '#e2faff'],
-    dark: ['#012c33', '#00353d', '#013d46', '#01444e'],
-    darkText: ['#eaf2f3', '#cad5d7', '#a9b7ba'],
+    dark: ['#032c31', '#043539', '#063d42', '#08444a'],
+    darkText: ['#e2f4f6', '#bdd9dc', '#97bcc0'],
   },
   teal: {
+    darkName: 'jade',
     light: ['#aff9ec', '#ccfcf3', '#e5fdf8'],
-    dark: ['#002e29', '#013630', '#013f38', '#00463f'],
-    darkText: ['#ebf2f0', '#cbd5d3', '#aab8b5'],
+    dark: ['#042e26', '#05362e', '#073f35', '#08463c'],
+    darkText: ['#e3f5f0', '#bfd9d2', '#9abdb4'],
   },
   mint: {
+    darkName: 'emerald',
     light: ['#bdf8d7', '#d4fbe5', '#e9fdf1'],
-    dark: ['#002f1c', '#013822', '#014128', '#01482d'],
-    darkText: ['#ecf2ee', '#ccd5d0', '#acb8b1'],
+    dark: ['#042f18', '#04381d', '#064123', '#084828'],
+    darkText: ['#e6f4ea', '#c4d9ca', '#a1bca9'],
   },
   lime: {
+    darkName: 'moss',
     light: ['#d8f2bd', '#e6f7d4', '#f1fbe8'],
-    dark: ['#1f2c01', '#253400', '#2c3c03', '#32430b'],
-    darkText: ['#eff1eb', '#d1d4cc', '#b2b6ab'],
+    dark: ['#212b03', '#283304', '#2f3b04', '#354206'],
+    darkText: ['#eef3e4', '#cfd6c1', '#b0b99d'],
   },
   yellow: {
+    darkName: 'amber',
     light: ['#f7e8af', '#faf1cb', '#fcf7e4'],
-    dark: ['#332400', '#3c2b01', '#453201', '#4d3801'],
-    darkText: ['#f3f0ea', '#d6d2ca', '#b9b4a9'],
+    dark: ['#382002', '#422704', '#4c2e05', '#543306'],
+    darkText: ['#faeee2', '#e0cfbe', '#c6b09a'],
   },
   pink: {
+    darkName: 'raspberry',
     light: ['#ffc3dc', '#ffd6e6', '#fee9f1'],
-    dark: ['#3f152a', '#491b32', '#53223a', '#5a2840'],
-    darkText: ['#f5eef1', '#d9cfd3', '#bdb0b5'],
+    dark: ['#4b0422', '#570529', '#640730', '#6f0836'],
+    darkText: ['#fdebef', '#e5cbd1', '#cbaab2'],
   },
   lavender: {
+    darkName: 'amethyst',
     light: ['#dbc9fe', '#e6dbff', '#f2ecff'],
-    dark: ['#2c1d43', '#34244d', '#3c2a58', '#43315f'],
-    darkText: ['#f1eff5', '#d4d1d9', '#b5b2bd'],
+    dark: ['#360558', '#400767', '#481271', '#4f1b79'],
+    darkText: ['#f3edfb', '#d7cee3', '#baaec9'],
   },
   sky: {
+    darkName: 'sapphire',
     light: ['#a3dfff', '#c3eaff', '#e0f4ff'],
-    dark: ['#002b3c', '#003347', '#013b52', '#01425b'],
-    darkText: ['#ebf1f5', '#cbd4d9', '#abb6bd'],
+    dark: ['#022453', '#032b61', '#04326f', '#05387b'],
+    darkText: ['#e8f1fe', '#c7d4e7', '#a5b6ce'],
   },
 }
 
@@ -194,7 +213,7 @@ export const register: Register = (on, options) => {
           label="Color"
           autoFocus
           value={color}
-          options={COLORS.map(value => ({ value, label: label(value) }))}
+          options={COLORS.map(value => ({ value, label: `${label(value)} · ${TINTS[value]?.darkName ?? value} in dark` }))}
           onSelect={value => {
             if (!isColor(value)) {
               return
